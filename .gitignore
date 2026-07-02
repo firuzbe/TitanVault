@@ -1,0 +1,15 @@
+# Visual Studio
+.vs/
+
+# Папки сборки .NET
+bin/
+obj/
+
+# Playwright (обычно в bin)
+**/.playwright/
+
+# Другие временные файлы
+*.user
+*.suo
+*.sln.docstates
+
