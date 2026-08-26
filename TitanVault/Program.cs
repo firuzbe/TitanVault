@@ -1,6 +1,7 @@
+using SQLitePCL;
 using System;
 using System.Windows.Forms;
-using SQLitePCL;
+using TitanVault.Forms;
 
 namespace TitanVault.WinForms
 {
@@ -9,9 +10,20 @@ namespace TitanVault.WinForms
         [STAThread]
         static void Main()
         {
-            Batteries_V2.Init();
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            string userDataFile = "users.json";
+            bool isFirstRun = !File.Exists(userDataFile);
+
+            if (isFirstRun)
+            {
+                using (var welcomeForm = new WelcomeForm())
+                {
+                    welcomeForm.ShowDialog();
+                }
+            }
+
             Application.Run(new MainForm());
         }
     }

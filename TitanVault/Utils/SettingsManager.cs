@@ -2,7 +2,7 @@
 using System.IO;
 using System.Text.Json;
 
-namespace TitanVault.Forms
+namespace TitanVault.Utils
 {
     public class AppSettings
     {

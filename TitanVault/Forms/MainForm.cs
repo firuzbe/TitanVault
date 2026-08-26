@@ -6,12 +6,13 @@ using System.Linq;
 using System.Text.Json;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using TitanVault.Core.Automation;
 using TitanVault.Core.Database;
 using TitanVault.Core.Geolocation;
 using TitanVault.Core.Importers;
 using TitanVault.Core.Models;
 using TitanVault.Core.Security;
-using TitanVault.Core.Automation;
+using TitanVault.Forms;
 
 namespace TitanVault.WinForms
 {
@@ -29,6 +30,7 @@ namespace TitanVault.WinForms
 
         // Активная кнопка меню
         private Button _activeButton;
+        private bool _isAuthenticated = false;
 
         public MainForm()
         {
@@ -339,6 +341,32 @@ namespace TitanVault.WinForms
 
         private async void MainForm_Load(object sender, EventArgs e)
         {
+            // 1. Применяем тему и язык (если они уже загружены)
+            ApplyTheme(_settings.Theme);
+            ApplyLanguage(_settings.Language);
+
+            // 2. Проверка авторизации
+            if (!_isAuthenticated)
+            {
+                using (var loginForm = new LoginForm())
+                {
+                    var result = loginForm.ShowDialog();
+                    if (result != DialogResult.OK)
+                    {
+                        // Пользователь закрыл окно входа или нажал Отмена
+                        Application.Exit();
+                        return;
+                    }
+                    // Вход успешен – можно получить данные пользователя, если нужно
+                    // var user = loginForm.AuthenticatedUser; // если вы добавили свойство
+                    _isAuthenticated = true;
+                }
+            }
+
+            // 3. Теперь можно показать приветствие (опционально)
+            // MessageBox.Show("Добро пожаловать!", "Приветствие", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+            // 4. Запрос мастер-пароля (как было)
             string pwd = ShowPasswordDialog();
             if (string.IsNullOrEmpty(pwd))
             {
